@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeShare — Code paste karo, link share karo</title>
+<meta name="description" content="Bina signup ke code share karo. Code paste karo, ek shareable link banao aur kisi ko bhi bhej do.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="CodeShare — Code paste karo, link share karo">
+<meta property="og:description" content="Bina signup ke code share karo. Code link ke andar hi rehta hai, kisi server par save nahi hota.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d5cff'/%3E%3Ctext x='50' y='66' font-size='44' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111830; --card:#151d38; --card2:#1a2344;
+    --text:#eef1ff; --muted:#a7b0d4; --line:#2a3560;
+    --accent:#6d5cff; --accent2:#00c2a8; --danger:#ff6b7a; --warn:#ffc24b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(109,92,255,.35), transparent 60%),
+      radial-gradient(800px 450px at -10% 10%, rgba(0,194,168,.22), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh;
+  }
+  a{color:#9db4ff}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+  header{display:flex;align-items:center;gap:14px;padding:10px 0 6px;flex-wrap:wrap}
+  .logo{
+    width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+    display:grid;place-items:center;font-family:ui-monospace,Consolas,monospace;
+    font-weight:800;font-size:22px;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 10px 30px rgba(109,92,255,.45);
+  }
+  h1{margin:0;font-size:clamp(28px,5vw,42px);letter-spacing:-.5px}
+  h1 .grad{background:linear-gradient(90deg,#a99bff,#3fe0c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{margin:4px 0 0;color:var(--muted);font-size:16px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+  .badge{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+    padding:6px 12px;border-radius:999px;font-size:13px}
+  .badge b{color:var(--text);font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px;align-items:start}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .card h2{margin:0 0 6px;font-size:20px}
+  .card p.sub{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  input[type=text],select,textarea{
+    width:100%;color:var(--text);background:#0d1430;border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;font-size:15px;outline:none;
+  }
+  input[type=text]:focus,select:focus,textarea:focus{border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(109,92,255,.3)}
+  .row{display:grid;grid-template-columns:1fr 190px;gap:12px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  textarea{
+    min-height:320px;resize:vertical;line-height:1.6;tab-size:2;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:14px;white-space:pre;
+  }
+  .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    color:var(--muted);font-size:13px;margin-top:8px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button,.btn{
+    appearance:none;border:1px solid var(--line);background:#1e2952;color:var(--text);
+    padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;line-height:1;
+    transition:transform .08s ease,background .15s ease,border-color .15s ease;
+  }
+  button:hover,.btn:hover{background:#26336a;border-color:#3b4a8f}
+  button:active,.btn:active{transform:translateY(1px)}
+  button.primary{background:linear-gradient(135deg,var(--accent),#8a5cff);border-color:transparent;color:#fff;
+    box-shadow:0 10px 26px rgba(109,92,255,.4)}
+  button.primary:hover{background:linear-gradient(135deg,#7d6cff,#9a70ff)}
+  button.good{background:linear-gradient(135deg,#00a98f,var(--accent2));border-color:transparent;color:#04231d}
+  button.danger{color:var(--danger)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .linkbox{display:none;margin-top:18px;border:1px dashed #3d4c94;border-radius:12px;padding:14px;background:rgba(109,92,255,.08)}
+  .linkbox.show{display:block}
+  .linkbox label{margin-top:0}
+  .linkrow{display:flex;gap:10px}
+  .linkrow input{flex:1;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+  @media (max-width:560px){.linkrow{flex-direction:column}}
+  .warn{display:none;margin-top:10px;color:var(--warn);font-size:13px;line-height:1.5}
+  .warn.show{display:block}
+  .error{display:none;margin-top:14px;color:#ffd7db;background:rgba(255,107,122,.12);
+    border:1px solid rgba(255,107,122,.45);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  .error.show{display:block}
+  ol.steps{margin:0;padding-left:20px;color:var(--muted);line-height:1.9;font-size:14px}
+  ol.steps b{color:var(--text)}
+  .note{margin-top:16px;border-left:3px solid var(--warn);background:rgba(255,194,75,.07);
+    padding:10px 12px;border-radius:0 10px 10px 0;color:#f3ddae;font-size:13px;line-height:1.6}
+  .recent{margin-top:18px}
+  .recent-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);
+    border-radius:12px;padding:10px 12px;margin-top:10px;background:rgba(255,255,255,.03)}
+  .recent-item .info{flex:1;min-width:0}
+  .recent-item .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recent-item .d{color:var(--muted);font-size:12px;margin-top:2px}
+  .recent-item button{padding:8px 11px;font-size:13px}
+  .empty{color:var(--muted);font-size:14px;line-height:1.6}
+  /* Shared code view */
+  #viewCard{display:none;margin-top:18px}
+  #viewCard.show{display:block}
+  .view-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+  .view-title{font-size:22px;font-weight:800;margin:0;word-break:break-word}
+  .view-meta{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.6}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;
+    font-size:12px;color:var(--text);background:rgba(255,255,255,.05)}
+  .codebox{margin-top:16px;background:#080d21;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:70vh}
+  .codebox pre{margin:0;padding:16px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:14px;line-height:1.65;counter-reset:line;min-width:max-content}
+  .codebox .ln{display:block;padding:0 18px 0 0;white-space:pre}
+  .codebox .ln::before{
+    counter-increment:line;content:counter(line);
+    display:inline-block;width:52px;margin-right:16px;padding-right:12px;text-align:right;
+    color:#5b679c;border-right:1px solid #1d2750;user-select:none;
+  }
+  .codebox .ln:hover{background:rgba(109,92,255,.08)}
+  footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+  #toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:50;
+    background:#eef1ff;color:#131a36;font-weight:600;font-size:14px;
+    padding:13px 20px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.45);
+    transition:transform .25s ease;max-width:92vw;text-align:center;pointer-events:none;
+  }
+  #toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+    <div>
+      <h1>Code<span class="grad">Share</span></h1>
+      <p class="tagline">Code paste karo, link banao, kisi ko bhi bhej do. Bas itna sa kaam hai.</p>
+    </div>
+  </header>
+
+  <div class="badges" aria-label="Features">
+    <span class="badge"><b>No signup</b> — account nahi chahiye</span>
+    <span class="badge"><b>Free</b> — hamesha</span>
+    <span class="badge"><b>Private by design</b> — code server par save nahi hota</span>
+  </div>
+
+  <!-- Shared code view (link khulne par dikhta hai) -->
+  <section class="card" id="viewCard" aria-label="Shared code">
+    <div class="view-head">
+      <div>
+        <p class="view-title" id="viewTitle">Shared code</p>
+        <p class="view-meta" id="viewMeta"></p>
+      </div>
+      <span class="pill" id="viewLang">Text</span>
+    </div>
+    <div class="codebox"><pre id="viewCode" aria-label="Code"></pre></div>
+    <div class="btns">
+      <button type="button" class="primary" id="copyViewBtn">📋 Code copy karo</button>
+      <button type="button" id="downloadViewBtn">⬇️ File download karo</button>
+      <button type="button" id="forkBtn">✏️ Edit karke apna link banao</button>
+      <button type="button" id="newBtn">➕ Naya code share karo</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <main class="card" id="editorCard">
+      <h2>Apna code share karo</h2>
+      <p class="sub">Neeche code paste karo aur <b>“Share link banao”</b> dabao. Ek link ban jayega — use WhatsApp, Telegram, email, kahin bhi bhej do. Link kholne wale ko tumhara code dikh jayega.</p>
+
+      <div class="row">
+        <div>
+          <label for="title">Title (code ka naam)</label>
+          <input type="text" id="title" maxlength="120" placeholder="Jaise: Python calculator, Meri website ka HTML…">
+        </div>
+        <div>
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="text">Plain text (.txt)</option>
+            <option value="python">Python (.py)</option>
+            <option value="javascript">JavaScript (.js)</option>
+            <option value="html">HTML (.html)</option>
+            <option value="css">CSS (.css)</option>
+            <option value="java">Java (.java)</option>
+            <option value="c">C (.c)</option>
+            <option value="cpp">C++ (.cpp)</option>
+            <option value="csharp">C# (.cs)</option>
+            <option value="php">PHP (.php)</option>
+            <option value="sql">SQL (.sql)</option>
+            <option value="json">JSON (.json)</option>
+            <option value="bash">Bash / Shell (.sh)</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="author">Tumhara naam (optional)</label>
+      <input type="text" id="author" maxlength="60" placeholder="Jaise: Vishal">
+
+      <label for="code">Code</label>
+      <textarea id="code" spellcheck="false" placeholder="Apna code yahan paste karo…&#10;&#10;Example:&#10;print(&quot;Hello, duniya!&quot;)" aria-describedby="codeMeta"></textarea>
+      <div class="meta" id="codeMeta">
+        <span id="lineCount">0 lines</span>
+        <span id="charCount">0 / 60,000 characters</span>
+      </div>
+
+      <div class="error" id="errorBox" role="alert"></div>
+
+      <div class="btns">
+        <button type="button" class="primary" id="shareBtn">🔗 Share link banao</button>
+        <button type="button" id="pasteBtn">📥 Clipboard se paste</button>
+        <button type="button" id="sampleBtn">✨ Example code</button>
+        <button type="button" id="downloadBtn">⬇️ Download</button>
+        <button type="button" class="danger" id="clearBtn">🗑️ Clear</button>
+      </div>
+
+      <div class="linkbox" id="linkBox">
+        <label for="shareLink">✅ Tumhara share link taiyaar hai</label>
+        <div class="linkrow">
+          <input type="text" id="shareLink" readonly>
+          <button type="button" class="good" id="copyLinkBtn">📋 Link copy karo</button>
+        </div>
+        <p class="warn" id="linkWarn">⚠️ Ye link bahut lamba hai kyunki code bada hai. Kuch apps (khaas karke purane phones par) lambe link ko beech me kaat sakti hain. Agar link kaam na kare, to code ko chhota karke dobara banao, ya “Download” karke file bhej do.</p>
+        <div class="btns">
+          <a class="btn" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp par bhejo</a>
+          <a class="btn" id="telegramBtn" href="#" target="_blank" rel="noopener noreferrer">✈️ Telegram par bhejo</a>
+          <button type="button" id="nativeShareBtn" hidden>📤 Aur apps se share karo</button>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <section class="card">
+        <h2>Kaise kaam karta hai?</h2>
+        <ol class="steps">
+          <li><b>Code paste karo</b> upar wale box me.</li>
+          <li><b>Share link banao</b> button dabao.</li>
+          <li><b>Link bhej do</b> dost ko, student ko, kisi ko bhi.</li>
+          <li>Link khulte hi <b>code dikh jayega</b> — wo copy ya download bhi kar sakta hai.</li>
+        </ol>
+        <div class="note">
+          <b>Ek zaroori baat:</b> code link ke andar hi chhupa hota hai, isliye jiske paas link hoga wo code dekh sakega.
+          Password, API key ya koi secret cheez kabhi share mat karo.
+        </div>
+        <div class="note" style="border-left-color:var(--accent2);background:rgba(0,194,168,.07);color:#c9f5ec">
+          Code kisi server ya database me save nahi hota, isliye link kabhi expire nahi hota — jab tak link hai, code hai.
+        </div>
+      </section>
+
+      <section class="card recent" aria-label="Recent shares">
+        <h2>Mere recent links</h2>
+        <p class="sub">Isi browser me banaye gaye aakhri links. Ye sirf tumhare phone/computer par save hote hain.</p>
+        <div id="recentList"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    CodeShare — bina signup, bina jhanjhat code share karne ke liye.<br>
+    Made with ❤️ · GitHub Pages par live
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ---------- Constants ---------- */
+var MAX_CODE_CHARS = 60000;
+var LONG_LINK_CHARS = 8000;
+var RECENT_KEY = "codeshare_recent_v1";
+var LANGUAGES = {
+  text:    { label: "Plain text", ext: "txt"  },
+  python:  { label: "Python",     ext: "py"   },
+  javascript:{ label: "JavaScript", ext: "js" },
+  html:    { label: "HTML",       ext: "html" },
+  css:     { label: "CSS",        ext: "css"  },
+  java:    { label: "Java",       ext: "java" },
+  c:       { label: "C",          ext: "c"    },
+  cpp:     { label: "C++",        ext: "cpp"  },
+  csharp:  { label: "C#",         ext: "cs"   },
+  php:     { label: "PHP",        ext: "php"  },
+  sql:     { label: "SQL",        ext: "sql"  },
+  json:    { label: "JSON",       ext: "json" },
+  bash:    { label: "Bash / Shell", ext: "sh" },
+  other:   { label: "Other",      ext: "txt"  }
+};
+
+/* ---------- Pure encode/decode (tested) ---------- */
+// __PURE_START__
+function encodePayload(payload) {
+  var json = JSON.stringify(payload);
+  var bytes = new TextEncoder().encode(json);
+  var binary = "";
+  var CHUNK = 0x8000;
+  for (var i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodePayload(encoded) {
+  if (typeof encoded !== "string" || !/^[A-Za-z0-9_-]+$/.test(encoded)) {
+    throw new Error("invalid characters");
+  }
+  var base64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+  while (base64.length % 4 !== 0) base64 += "=";
+  var binary = atob(base64);
+  var bytes = new Uint8Array(binary.length);
+  for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  var json = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  var data = JSON.parse(json);
+  if (!data || typeof data !== "object" || typeof data.c !== "string" || data.c.length === 0) {
+    throw new Error("invalid payload");
+  }
+  if (data.c.length > 200000) throw new Error("payload too large");
+  return {
+    title: typeof data.t === "string" ? data.t.slice(0, 120) : "",
+    language: typeof data.l === "string" ? data.l : "text",
+    author: typeof data.a === "string" ? data.a.slice(0, 60) : "",
+    code: data.c,
+    created: typeof data.d === "number" && isFinite(data.d) ? data.d : null
+  };
+}
+
+function safeFileName(title, ext) {
+  var base = (title || "code").trim().toLowerCase()
+    .replace(/[^a-z0-9\u0900-\u097F]+/gi, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+  if (!base) base = "code";
+  return base + "." + ext;
+}
+// __PURE_END__
+
+/* ---------- DOM helpers ---------- */
+function $(id) { return document.getElementById(id); }
+var toastTimer = null;
+function toast(message) {
+  var el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+}
+function showError(message) {
+  var box = $("errorBox");
+  if (!message) { box.classList.remove("show"); box.textContent = ""; return; }
+  box.textContent = message;
+  box.classList.add("show");
+}
+function languageInfo(key) { return LANGUAGES[key] || LANGUAGES.text; }
+
+function copyText(text, successMessage) {
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? successMessage : "Copy nahi ho paya — text select karke khud copy kar lo.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      toast(successMessage);
+    }, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function downloadCode(title, language, code) {
+  var info = languageInfo(language);
+  var blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = safeFileName(title, info.ext);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  toast("File download ho gayi ✅");
+}
+
+/* ---------- Editor ---------- */
+var currentShared = null; // payload currently shown in the view card
+
+function updateCounts() {
+  var code = $("code").value;
+  var lines = code === "" ? 0 : code.split("\n").length;
+  $("lineCount").textContent = lines + (lines === 1 ? " line" : " lines");
+  $("charCount").textContent =
+    code.length.toLocaleString("en-IN") + " / " + MAX_CODE_CHARS.toLocaleString("en-IN") + " characters";
+  $("charCount").style.color = code.length > MAX_CODE_CHARS ? "var(--danger)" : "";
+}
+
+function baseUrl() {
+  return window.location.href.split("#")[0];
+}
+
+function createShareLink() {
+  showError("");
+  var code = $("code").value;
+  if (!code.trim()) {
+    showError("Pehle kuch code to paste karo 🙂 Khali code ka link nahi ban sakta.");
+    $("code").focus();
+    return;
+  }
+  if (code.length > MAX_CODE_CHARS) {
+    showError("Ye code bahut bada hai (" + code.length.toLocaleString("en-IN") +
+      " characters). Link me zyada se zyada " + MAX_CODE_CHARS.toLocaleString("en-IN") +
+      " characters ja sakte hain. Code ko chhote hisso me baant kar alag-alag link banao, ya file download karke bhejo.");
+    return;
+  }
+  var title = $("title").value.trim() || "Untitled code";
+  var language = $("language").value;
+  var author = $("author").value.trim();
+  var encoded;
+  try {
+    encoded = encodePayload({ v: 1, t: title, l: language, a: author, c: code, d: Date.now() });
+  } catch (e) {
+    showError("Link banane me kuch gadbad ho gayi. Page refresh karke dobara try karo.");
+    return;
+  }
+  var link = baseUrl() + "#s=" + encoded;
+  $("shareLink").value = link;
+  $("linkBox").classList.add("show");
+  $("linkWarn").classList.toggle("show", link.length > LONG_LINK_CHARS);
+
+  var shareText = title + " — CodeShare par mera code dekho:";
+  $("whatsappBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText + "\n" + link);
+  $("telegramBtn").href = "https://t.me/share/url?url=" + encodeURIComponent(link) +
+    "&text=" + encodeURIComponent(shareText);
+  if (navigator.share) $("nativeShareBtn").hidden = false;
+
+  try { history.replaceState(null, "", link); } catch (e) { /* file:// par bhi chale */ }
+  saveRecent({ title: title, language: language, link: link, ts: Date.now(), chars: code.length });
+  $("linkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  toast("Share link taiyaar hai 🎉");
+}
+
+/* ---------- Recent links (localStorage) ---------- */
+function loadRecent() {
+  try {
+    var raw = localStorage.getItem(RECENT_KEY);
+    var list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list.filter(function (x) {
+      return x && typeof x.link === "string" && typeof x.title === "string";
+    }) : [];
+  } catch (e) { return []; }
+}
+function saveRecent(item) {
+  try {
+    var list = loadRecent().filter(function (x) { return x.link !== item.link; });
+    list.unshift(item);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 10)));
+  } catch (e) { /* private mode — chup chaap aage badho */ }
+  renderRecent();
+}
+function renderRecent() {
+  var container = $("recentList");
+  container.textContent = "";
+  var list = loadRecent();
+  if (list.length === 0) {
+    var p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "Abhi koi link nahi banaya. Pehla link banao, wo yahan dikhega.";
+    container.appendChild(p);
+    return;
+  }
+  list.forEach(function (item, index) {
+    var row = document.createElement("div");
+    row.className = "recent-item";
+
+    var info = document.createElement("div");
+    info.className = "info";
+    var t = document.createElement("div");
+    t.className = "t";
+    t.textContent = item.title;
+    var d = document.createElement("div");
+    d.className = "d";
+    var dateText = "";
+    try { dateText = new Date(item.ts).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); } catch (e) {}
+    d.textContent = languageInfo(item.language).label + (dateText ? " · " + dateText : "");
+    info.appendChild(t);
+    info.appendChild(d);
+
+    var openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.textContent = "Kholo";
+    openBtn.addEventListener("click", function () { window.location.href = item.link; });
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "Copy";
+    copyBtn.addEventListener("click", function () { copyText(item.link, "Link copy ho gaya ✅"); });
+
+    var delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "danger";
+    delBtn.textContent = "✕";
+    delBtn.setAttribute("aria-label", "Ye link list se hatao");
+    delBtn.addEventListener("click", function () {
+      try {
+        var next = loadRecent();
+        next.splice(index, 1);
+        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch (e) {}
+      renderRecent();
+      toast("List se hata diya.");
+    });
+
+    row.appendChild(info);
+    row.appendChild(openBtn);
+    row.appendChild(copyBtn);
+    row.appendChild(delBtn);
+    container.appendChild(row);
+  });
+}
+
+/* ---------- Shared view ---------- */
+function showShared(payload) {
+  currentShared = payload;
+  var info = languageInfo(payload.language);
+  $("viewTitle").textContent = payload.title || "Shared code";
+  $("viewLang").textContent = info.label;
+  var metaParts = [];
+  if (payload.author) metaParts.push(payload.author + " ne share kiya");
+  var lines = payload.code.split("\n").length;
+  metaParts.push(lines + (lines === 1 ? " line" : " lines"));
+  metaParts.push(payload.code.length.toLocaleString("en-IN") + " characters");
+  if (payload.created) {
+    try {
+      metaParts.push(new Date(payload.created).toLocaleDateString("en-IN",
+        { day: "numeric", month: "long", year: "numeric" }));
+    } catch (e) {}
+  }
+  $("viewMeta").textContent = metaParts.join(" · ");
+
+  var pre = $("viewCode");
+  pre.textContent = "";
+  var fragment = document.createDocumentFragment();
+  payload.code.split("\n").forEach(function (line) {
+    var span = document.createElement("span");
+    span.className = "ln";
+    span.textContent = line === "" ? " " : line;
+    fragment.appendChild(span);
+  });
+  pre.appendChild(fragment);
+
+  $("viewCard").classList.add("show");
+  document.title = (payload.title || "Shared code") + " — CodeShare";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function hideShared() {
+  currentShared = null;
+  $("viewCard").classList.remove("show");
+  document.title = "CodeShare — Code paste karo, link share karo";
+}
+
+function checkHash() {
+  var hash = window.location.hash || "";
+  if (hash.indexOf("#s=") !== 0) { hideShared(); return; }
+  var encoded = hash.slice(3);
+  if (!encoded) { hideShared(); return; }
+  try {
+    showShared(decodePayload(encoded));
+  } catch (e) {
+    hideShared();
+    showError("Ye share link kharab lag raha hai — shayad copy karte waqt link ka kuch hissa chhoot gaya. " +
+      "Poora link dobara copy karke kholo, ya jisne bheja hai usse naya link maango.");
+    $("editorCard").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+/* ---------- Wire up ---------- */
+function init() {
+  $("code").addEventListener("input", updateCounts);
+  $("code").addEventListener("keydown", function (event) {
+    if (event.key !== "Tab") return;
+    event.preventDefault();
+    var ta = event.target;
+    var start = ta.selectionStart, end = ta.selectionEnd;
+    ta.value = ta.value.slice(0, start) + "  " + ta.value.slice(end);
+    ta.selectionStart = ta.selectionEnd = start + 2;
+    updateCounts();
+  });
+
+  $("shareBtn").addEventListener("click", createShareLink);
+  $("copyLinkBtn").addEventListener("click", function () {
+    if ($("shareLink").value) copyText($("shareLink").value, "Link copy ho gaya ✅ Ab kisi ko bhi bhej do.");
+  });
+  $("nativeShareBtn").addEventListener("click", function () {
+    var link = $("shareLink").value;
+    if (!link || !navigator.share) return;
+    navigator.share({ title: $("title").value.trim() || "CodeShare", url: link })
+      .catch(function () { /* user ne cancel kiya — koi baat nahi */ });
+  });
+
+  $("pasteBtn").addEventListener("click", function () {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      toast("Is browser me direct paste nahi hoga — box me tap karke Paste karo, ya Ctrl+V dabao.");
+      $("code").focus();
+      return;
+    }
+    navigator.clipboard.readText().then(function (text) {
+      if (!text) { toast("Clipboard khali hai — pehle kahin se code copy karo."); return; }
+      $("code").value = text;
+      updateCounts();
+      showError("");
+      toast("Code paste ho gaya ✅");
+    }, function () {
+      toast("Browser ne paste ki permission nahi di — box me Ctrl+V (phone par long-press → Paste) use karo.");
+      $("code").focus();
+    });
+  });
+
+  $("sampleBtn").addEventListener("click", function () {
+    $("title").value = "Python calculator";
+    $("language").value = "python";
+    $("code").value =
+      "# Chhota sa calculator\n" +
+      "def jodo(a, b):\n" +
+      "    return a + b\n\n" +
+      "def ghatao(a, b):\n" +
+      "    return a - b\n\n" +
+      "print('Jod:', jodo(10, 5))      # 15\n" +
+      "print('Ghatao:', ghatao(10, 5))  # 5\n";
+    updateCounts();
+    showError("");
+    toast("Example code aa gaya — ab “Share link banao” dabao ✨");
+  });
+
+  $("downloadBtn").addEventListener("click", function () {
+    var code = $("code").value;
+    if (!code.trim()) { showError("Download karne ke liye pehle kuch code likho ya paste karo."); return; }
+    downloadCode($("title").value.trim() || "code", $("language").value, code);
+  });
+
+  $("clearBtn").addEventListener("click", function () {
+    if (!$("code").value && !$("title").value) return;
+    if (!window.confirm("Code aur title saaf kar dein? Ye wapas nahi aayega.")) return;
+    $("code").value = "";
+    $("title").value = "";
+    $("linkBox").classList.remove("show");
+    showError("");
+    updateCounts();
+    try { history.replaceState(null, "", baseUrl()); } catch (e) {}
+    hideShared();
+    toast("Saaf ho gaya. Naya code paste karo.");
+  });
+
+  $("copyViewBtn").addEventListener("click", function () {
+    if (currentShared) copyText(currentShared.code, "Code copy ho gaya ✅");
+  });
+  $("downloadViewBtn").addEventListener("click", function () {
+    if (currentShared) downloadCode(currentShared.title || "code", currentShared.language, currentShared.code);
+  });
+  $("forkBtn").addEventListener("click", function () {
+    if (!currentShared) return;
+    $("title").value = currentShared.title || "";
+    $("language").value = LANGUAGES[currentShared.language] ? currentShared.language : "text";
+    $("author").value = "";
+    $("code").value = currentShared.code;
+    updateCounts();
+    hideShared();
+    try { history.replaceState(null, "", baseUrl()); } catch (e) {}
+    $("editorCard").scrollIntoView({ behavior: "smooth" });
+    toast("Code editor me aa gaya — badlo aur apna naya link banao ✏️");
+  });
+  $("newBtn").addEventListener("click", function () {
+    hideShared();
+    try { history.replaceState(null, "", baseUrl()); } catch (e) {}
+    $("editorCard").scrollIntoView({ behavior: "smooth" });
+    $("code").focus();
+  });
+
+  window.addEventListener("hashchange", checkHash);
+  updateCounts();
+  renderRecent();
+  checkHash();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
