@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Codes — Apna code daalo, sabke code dekho aur copy karo</title>
+<meta name="description" content="Apna referral code yahan daalo, doosron ke referral code dekho aur ek tap me copy karo. Bina signup, bilkul free.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="Referral Codes — Apna code daalo, sabke code copy karo">
+<meta property="og:description" content="Log apna referral code daalte hain, sab dekh sakte hain aur ek tap me copy kar sakte hain.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2300a98f'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%25%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111830; --card:#151d38; --card2:#1a2344;
+    --text:#eef1ff; --muted:#a7b0d4; --line:#2a3560;
+    --accent:#6d5cff; --accent2:#00c2a8; --danger:#ff6b7a; --warn:#ffc24b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(0,194,168,.28), transparent 60%),
+      radial-gradient(800px 450px at -10% 10%, rgba(109,92,255,.3), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh;
+  }
+  a{color:#9db4ff}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+  header{display:flex;align-items:center;gap:14px;padding:10px 0 6px;flex-wrap:wrap}
+  .logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+    font-weight:800;font-size:26px;color:#fff;
+    background:linear-gradient(135deg,var(--accent2),var(--accent));
+    box-shadow:0 10px 30px rgba(0,194,168,.4)}
+  h1{margin:0;font-size:clamp(28px,5vw,42px);letter-spacing:-.5px}
+  h1 .grad{background:linear-gradient(90deg,#3fe0c5,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{margin:4px 0 0;color:var(--muted);font-size:16px;line-height:1.55}
+  .topnav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+  .topnav a{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+    padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none}
+  .topnav a:hover{color:var(--text);border-color:#3b4a8f}
+  .topnav a.here{color:#04231d;background:linear-gradient(135deg,#00a98f,var(--accent2));border-color:transparent;font-weight:700}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:18px;align-items:start}
+  @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .card h2{margin:0 0 6px;font-size:20px}
+  .card p.sub{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.55}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  input[type=text],input[type=search]{
+    width:100%;color:var(--text);background:#0d1430;border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;font-size:15px;outline:none}
+  input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(0,194,168,.25)}
+  .hint{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.5}
+  button,.btn{appearance:none;border:1px solid var(--line);background:#1e2952;color:var(--text);
+    padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;line-height:1;
+    transition:transform .08s ease,background .15s ease}
+  button:hover,.btn:hover{background:#26336a}
+  button:active{transform:translateY(1px)}
+  button.primary{background:linear-gradient(135deg,#00a98f,var(--accent2));border-color:transparent;color:#04231d;
+    box-shadow:0 10px 26px rgba(0,194,168,.35);width:100%;justify-content:center;margin-top:18px}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .error{display:none;margin-top:14px;color:#ffd7db;background:rgba(255,107,122,.12);
+    border:1px solid rgba(255,107,122,.45);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  .error.show{display:block}
+  .success{display:none;margin-top:14px;color:#c9f5ec;background:rgba(0,194,168,.12);
+    border:1px solid rgba(0,194,168,.5);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  .success.show{display:block}
+  .note{margin-top:16px;border-left:3px solid var(--warn);background:rgba(255,194,75,.07);
+    padding:10px 12px;border-radius:0 10px 10px 0;color:#f3ddae;font-size:13px;line-height:1.6}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap}
+  .searchrow input{flex:1;min-width:200px}
+  .stats{color:var(--muted);font-size:13px;margin:12px 0 0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+    padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+  .chip:hover{color:var(--text)}
+  .chip.on{color:#04231d;background:var(--accent2);border-color:transparent;font-weight:700}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .item{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.03);
+    display:flex;flex-direction:column;gap:8px}
+  .item .app{font-weight:800;font-size:17px;word-break:break-word}
+  .item .offer{color:var(--muted);font-size:13px;line-height:1.5;word-break:break-word}
+  .codebox{display:flex;align-items:center;gap:8px;background:#080d21;border:1px dashed #3d4c94;
+    border-radius:10px;padding:10px 12px}
+  .codebox .code{flex:1;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:16px;
+    letter-spacing:.5px;word-break:break-all}
+  .codebox button{padding:9px 13px;font-size:13px;background:linear-gradient(135deg,#00a98f,var(--accent2));
+    border-color:transparent;color:#04231d;flex:0 0 auto}
+  .item .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;
+    color:var(--muted);font-size:12px;margin-top:auto}
+  .report{background:none;border:none;color:var(--muted);padding:4px 6px;font-size:12px;font-weight:500}
+  .report:hover{background:none;color:var(--danger)}
+  .empty,.loading{color:var(--muted);font-size:15px;line-height:1.7;text-align:center;padding:34px 12px}
+  .hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+  footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:50;
+    background:#eef1ff;color:#131a36;font-weight:600;font-size:14px;padding:13px 20px;
+    border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.45);transition:transform .25s ease;
+    max-width:92vw;text-align:center;pointer-events:none}
+  #toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">%</div>
+    <div>
+      <h1>Referral <span class="grad">Codes</span></h1>
+      <p class="tagline">Apna referral code daalo, doosron ke code dekho aur ek tap me copy karo.</p>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Website pages">
+    <a href="../">💻 CodeShare</a>
+    <a href="./" class="here">🎁 Referral Codes</a>
+  </nav>
+
+  <div class="grid">
+    <section class="card" aria-label="Apna referral code daalo">
+      <h2>➕ Apna code daalo</h2>
+      <p class="sub">Bina signup ke code daalo. Daalte hi wo neeche wali list me sabko dikhne lagega.</p>
+
+      <form id="submitForm" novalidate>
+        <label for="appName">App / website ka naam *</label>
+        <input type="text" id="appName" maxlength="60" list="appList" placeholder="Jaise: PhonePe, Groww, Meesho…" autocomplete="off" required>
+        <datalist id="appList">
+          <option value="PhonePe"></option><option value="Google Pay"></option>
+          <option value="Paytm"></option><option value="Groww"></option>
+          <option value="Zerodha"></option><option value="Upstox"></option>
+          <option value="CRED"></option><option value="Meesho"></option>
+          <option value="Amazon"></option><option value="Flipkart"></option>
+          <option value="Swiggy"></option><option value="Zomato"></option>
+          <option value="Slice"></option><option value="Jupiter"></option>
+          <option value="Fi Money"></option><option value="INDmoney"></option>
+          <option value="CoinDCX"></option><option value="PhysicsWallah"></option>
+          <option value="Unacademy"></option><option value="Rapido"></option>
+          <option value="Ola"></option><option value="Uber"></option>
+          <option value="MakeMyTrip"></option><option value="Goibibo"></option>
+        </datalist>
+
+        <label for="refCode">Tumhara referral code *</label>
+        <input type="text" id="refCode" maxlength="64" placeholder="Jaise: VISHAL123" autocomplete="off" required>
+        <p class="hint">Sirf code daalo, poora link nahi. Password ya OTP kabhi mat daalna.</p>
+
+        <label for="offer">Code use karne par kya milega? (optional)</label>
+        <input type="text" id="offer" maxlength="120" placeholder="Jaise: ₹100 cashback, free delivery…" autocomplete="off">
+
+        <label for="yourName">Tumhara naam (optional)</label>
+        <input type="text" id="yourName" maxlength="60" placeholder="Jaise: Vishal" autocomplete="off">
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="error" id="formError" role="alert"></div>
+        <div class="success" id="formSuccess" role="status"></div>
+
+        <button type="submit" class="primary" id="submitBtn">🎁 Mera code list me daalo</button>
+      </form>
+
+      <div class="note">
+        <b>Dhyaan do:</b> jo code yahan daaloge wo sabko dikhega — isiliye sirf referral code daalo.
+        Mobile number, password, OTP ya bank ki jaankari kabhi mat daalna.
+      </div>
+    </section>
+
+    <main class="card" aria-label="Referral codes ki list">
+      <h2>🎁 Sabke referral codes</h2>
+      <p class="sub">Jo app chahiye use search karo, code copy karo aur app me laga do.</p>
+
+      <div class="searchrow">
+        <input type="search" id="search" placeholder="🔍 App search karo — jaise PhonePe, Groww…" aria-label="App search karo">
+        <button type="button" id="refreshBtn">🔄 Refresh</button>
+      </div>
+      <div class="chips" id="chips" aria-label="Popular apps"></div>
+      <p class="stats" id="stats"></p>
+
+      <div id="listArea">
+        <p class="loading" id="loading">Codes load ho rahe hain…</p>
+        <div class="list" id="list"></div>
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Referral Codes — bina signup, bina jhanjhat.<br>
+    Made with ❤️ · <a href="../">CodeShare</a> bhi dekho
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* Database config — public anon key, browser me dikhna normal hai.
+   Asli suraksha database ke rules (RLS) se hoti hai. */
+var SUPABASE_URL = "https://fjqfobgglaigqlnrlgsv.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqcWZvYmdnbGFpZ3FsbnJsZ3N2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyNzk3MzAsImV4cCI6MjExMzg1NTczMH0.DrvQSMaetVjV24oxbMnHIGRw_1On-2ut-zPa-4bcR7c";
+var TABLE = "referral_codes";
+var COOLDOWN_MS = 30000;
+
+/* ---------- Pure helpers (tested) ---------- */
+// __PURE_START__
+function cleanText(value, maxLen) {
+  return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, maxLen);
+}
+function validateSubmission(input) {
+  var app = cleanText(input.app_name, 60);
+  var code = String(input.code == null ? "" : input.code).trim();
+  var offer = cleanText(input.offer, 120);
+  var name = cleanText(input.submitter_name, 60);
+  if (app.length < 2) return { ok: false, error: "App ka naam likho, jaise PhonePe ya Groww." };
+  if (/https?:\/\/|www\.|\.com\b|\.in\b/i.test(app)) {
+    return { ok: false, error: "App ke naam me link mat daalo, sirf app ka naam likho." };
+  }
+  if (code.length < 3) return { ok: false, error: "Referral code likho — wo kam se kam 3 characters ka hona chahiye." };
+  if (code.length > 64) return { ok: false, error: "Ye code bahut lamba hai. Sirf referral code daalo, poora link nahi." };
+  if (/\s/.test(code)) return { ok: false, error: "Code me space nahi hona chahiye. Sirf code copy karke daalo, link nahi." };
+  if (/https?:\/\/|www\.|\//i.test(code)) {
+    return { ok: false, error: "Ye link lag raha hai. Poora link nahi, sirf referral code daalo." };
+  }
+  if (/https?:\/\/|www\./i.test(offer) || /https?:\/\/|www\./i.test(name)) {
+    return { ok: false, error: "Offer aur naam me link mat daalo." };
+  }
+  return { ok: true, value: { app_name: app, code: code, offer: offer || null, submitter_name: name || null } };
+}
+function filterCodes(rows, query) {
+  var q = cleanText(query, 60).toLowerCase();
+  if (!q) return rows.slice();
+  return rows.filter(function (r) {
+    return (r.app_name || "").toLowerCase().indexOf(q) !== -1 ||
+           (r.code || "").toLowerCase().indexOf(q) !== -1 ||
+           (r.offer || "").toLowerCase().indexOf(q) !== -1;
+  });
+}
+function timeAgo(iso, nowMs) {
+  var t = Date.parse(iso);
+  if (!isFinite(t)) return "";
+  var diff = Math.max(0, (nowMs || Date.now()) - t);
+  var min = Math.floor(diff / 60000);
+  if (min < 1) return "abhi abhi";
+  if (min < 60) return min + " minute pehle";
+  var hr = Math.floor(min / 60);
+  if (hr < 24) return hr + (hr === 1 ? " ghanta pehle" : " ghante pehle");
+  var day = Math.floor(hr / 24);
+  if (day < 30) return day + (day === 1 ? " din pehle" : " din pehle");
+  try {
+    return new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  } catch (e) { return ""; }
+}
+// __PURE_END__
+
+/* ---------- DOM helpers ---------- */
+function $(id) { return document.getElementById(id); }
+var toastTimer = null;
+function toast(message) {
+  var el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+}
+function copyText(text, successMessage) {
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? successMessage : "Copy nahi ho paya — code select karke khud copy kar lo.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast(successMessage); }, fallback);
+  } else { fallback(); }
+}
+
+/* ---------- Database ---------- */
+function dbHeaders(extra) {
+  var h = {
+    "apikey": SUPABASE_ANON_KEY,
+    "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+    "Content-Type": "application/json"
+  };
+  if (extra) for (var k in extra) h[k] = extra[k];
+  return h;
+}
+function fetchCodes() {
+  var url = SUPABASE_URL + "/rest/v1/" + TABLE +
+    "?select=id,app_name,code,offer,submitter_name,created_at&order=created_at.desc&limit=300";
+  return fetch(url, { headers: dbHeaders() }).then(function (res) {
+    if (!res.ok) throw new Error("load failed " + res.status);
+    return res.json();
+  });
+}
+function insertCode(value) {
+  return fetch(SUPABASE_URL + "/rest/v1/" + TABLE, {
+    method: "POST",
+    headers: dbHeaders({ "Prefer": "return=representation" }),
+    body: JSON.stringify(value)
+  }).then(function (res) {
+    return res.json().catch(function () { return null; }).then(function (body) {
+      if (res.status === 409) {
+        var dup = new Error("duplicate"); dup.duplicate = true; throw dup;
+      }
+      if (!res.ok) throw new Error("insert failed " + res.status);
+      return Array.isArray(body) ? body[0] : body;
+    });
+  });
+}
+function reportCode(id) {
+  return fetch(SUPABASE_URL + "/rest/v1/rpc/report_referral_code", {
+    method: "POST",
+    headers: dbHeaders(),
+    body: JSON.stringify({ p_id: id })
+  }).then(function (res) {
+    if (!res.ok) throw new Error("report failed " + res.status);
+    return true;
+  });
+}
+
+/* ---------- List UI ---------- */
+var allCodes = [];
+var activeChip = "";
+
+function renderChips() {
+  var counts = {};
+  allCodes.forEach(function (r) {
+    var key = r.app_name;
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  var apps = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 10);
+  var box = $("chips");
+  box.textContent = "";
+  apps.forEach(function (app) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip" + (activeChip === app ? " on" : "");
+    chip.textContent = app + " (" + counts[app] + ")";
+    chip.addEventListener("click", function () {
+      activeChip = activeChip === app ? "" : app;
+      $("search").value = activeChip;
+      renderChips();
+      renderList();
+    });
+    box.appendChild(chip);
+  });
+}
+
+function renderList() {
+  var query = $("search").value;
+  var rows = filterCodes(allCodes, query);
+  var list = $("list");
+  var empty = $("empty");
+  list.textContent = "";
+
+  $("stats").textContent = allCodes.length === 0 ? "" :
+    "Kul " + allCodes.length + " referral code" + (allCodes.length === 1 ? "" : "s") +
+    (query.trim() ? " · “" + query.trim() + "” ke liye " + rows.length + " mile" : "");
+
+  if (rows.length === 0) {
+    empty.hidden = false;
+    empty.textContent = allCodes.length === 0
+      ? "Abhi koi referral code nahi hai. Sabse pehla code tum daalo 🎁"
+      : "Is naam ka koi code nahi mila. Doosra naam try karo, ya apna code daal do.";
+    return;
+  }
+  empty.hidden = true;
+
+  var fragment = document.createDocumentFragment();
+  rows.forEach(function (row) {
+    var item = document.createElement("article");
+    item.className = "item";
+
+    var app = document.createElement("div");
+    app.className = "app";
+    app.textContent = row.app_name;
+    item.appendChild(app);
+
+    if (row.offer) {
+      var offer = document.createElement("div");
+      offer.className = "offer";
+      offer.textContent = "🎁 " + row.offer;
+      item.appendChild(offer);
+    }
+
+    var codebox = document.createElement("div");
+    codebox.className = "codebox";
+    var code = document.createElement("span");
+    code.className = "code";
+    code.textContent = row.code;
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "📋 Copy";
+    copyBtn.setAttribute("aria-label", row.app_name + " ka referral code copy karo");
+    copyBtn.addEventListener("click", function () {
+      copyText(row.code, row.app_name + " ka code copy ho gaya ✅");
+    });
+    codebox.appendChild(code);
+    codebox.appendChild(copyBtn);
+    item.appendChild(codebox);
+
+    var foot = document.createElement("div");
+    foot.className = "foot";
+    var who = document.createElement("span");
+    who.textContent = (row.submitter_name ? row.submitter_name + " · " : "") + timeAgo(row.created_at);
+    var report = document.createElement("button");
+    report.type = "button";
+    report.className = "report";
+    report.textContent = "⚠️ Report";
+    report.setAttribute("aria-label", "Is code ko report karo");
+    report.addEventListener("click", function () {
+      if (!window.confirm("Kya ye code galat ya spam hai? Report karne par hum use jaanch kar hata sakte hain.")) return;
+      report.disabled = true;
+      reportCode(row.id).then(function () {
+        toast("Report mil gayi, dhanyavaad 🙏");
+        report.textContent = "✓ Reported";
+      }, function () {
+        report.disabled = false;
+        toast("Report nahi ja payi, dobara try karo.");
+      });
+    });
+    foot.appendChild(who);
+    foot.appendChild(report);
+    item.appendChild(foot);
+
+    fragment.appendChild(item);
+  });
+  list.appendChild(fragment);
+}
+
+function loadCodes(showToast) {
+  $("loading").hidden = false;
+  $("loading").textContent = "Codes load ho rahe hain…";
+  return fetchCodes().then(function (rows) {
+    allCodes = Array.isArray(rows) ? rows : [];
+    $("loading").hidden = true;
+    renderChips();
+    renderList();
+    if (showToast) toast("List refresh ho gayi ✅");
+  }, function () {
+    $("loading").hidden = false;
+    $("loading").textContent = "Codes load nahi ho paye. Internet check karke Refresh dabao.";
+    if (showToast) toast("Load nahi ho paya, dobara try karo.");
+  });
+}
+
+/* ---------- Submit ---------- */
+function showFormError(message) {
+  var box = $("formError");
+  box.textContent = message || "";
+  box.classList.toggle("show", !!message);
+  if (message) $("formSuccess").classList.remove("show");
+}
+function showFormSuccess(message) {
+  var box = $("formSuccess");
+  box.textContent = message || "";
+  box.classList.toggle("show", !!message);
+  if (message) $("formError").classList.remove("show");
+}
+
+function init() {
+  $("search").addEventListener("input", function () {
+    if (activeChip && $("search").value !== activeChip) { activeChip = ""; renderChips(); }
+    renderList();
+  });
+  $("refreshBtn").addEventListener("click", function () { loadCodes(true); });
+
+  $("submitForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    showFormError("");
+    showFormSuccess("");
+
+    if ($("website").value) { // honeypot — bot hai, chup chaap ruk jao
+      showFormSuccess("Dhanyavaad! Tumhara code mil gaya.");
+      return;
+    }
+    var last = 0;
+    try { last = Number(localStorage.getItem("referral_last_submit") || 0); } catch (e) {}
+    var wait = COOLDOWN_MS - (Date.now() - last);
+    if (last && wait > 0) {
+      showFormError("Thoda ruko 🙂 Ek code daalne ke baad doosra code " +
+        Math.ceil(wait / 1000) + " second baad daal sakte ho.");
+      return;
+    }
+
+    var result = validateSubmission({
+      app_name: $("appName").value,
+      code: $("refCode").value,
+      offer: $("offer").value,
+      submitter_name: $("yourName").value
+    });
+    if (!result.ok) { showFormError(result.error); return; }
+
+    var btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Daal rahe hain…";
+    insertCode(result.value).then(function (row) {
+      try { localStorage.setItem("referral_last_submit", String(Date.now())); } catch (e) {}
+      if (row && row.id) allCodes.unshift(row);
+      activeChip = "";
+      $("search").value = "";
+      renderChips();
+      renderList();
+      showFormSuccess("🎉 Ho gaya! Tumhara " + result.value.app_name +
+        " wala code list me aa gaya hai. Ab log use copy karke use kar sakte hain.");
+      $("refCode").value = "";
+      $("offer").value = "";
+      toast("Code list me jud gaya 🎉");
+      loadCodes(false);
+    }, function (err) {
+      if (err && err.duplicate) {
+        showFormError("Ye code is app ke liye pehle se list me hai. Doosra code try karo.");
+      } else {
+        showFormError("Code daal nahi paya. Internet check karke dobara try karo.");
+      }
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = "🎁 Mera code list me daalo";
+    });
+  });
+
+  loadCodes(false);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
